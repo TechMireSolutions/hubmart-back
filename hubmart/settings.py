@@ -169,8 +169,16 @@ CHANNEL_LAYERS = {
     },
 }
 
-# CORS
-CORS_ALLOW_ALL_ORIGINS = True  # In production, specify origins
+# CORS and CSRF
+CORS_ALLOW_ALL_ORIGINS = True  # In production, you can set this to False and use CORS_ALLOWED_ORIGINS
+CORS_ALLOWED_ORIGINS = [
+    "https://hubmart.techmiresolutions.com",
+    "https://hubadmin.techmiresolutions.com",
+]
+CSRF_TRUSTED_ORIGINS = [
+    "https://hubmart.techmiresolutions.com",
+    "https://hubadmin.techmiresolutions.com",
+]
 
 # Stripe Configuration
 STRIPE_PUBLISHABLE_KEY = env('STRIPE_PUBLISHABLE_KEY')
